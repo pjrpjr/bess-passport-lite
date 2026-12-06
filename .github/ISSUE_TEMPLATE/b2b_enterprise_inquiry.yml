@@ -1,0 +1,57 @@
+name: B2B Enterprise Inquiry — Dual-Key SAT Escrow & IE White-Label
+description: Request Independent Engineer + EPC bilateral Ed25519 + RFC 3161 TSA SAT commissioning dossiers or white-label IE seats ahead of the 2027-02-18 EU 2023/1542 cliff
+title: "[Enterprise B2B]: "
+labels: ["enterprise-inquiry", "b2b"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### BESS-Passport-Seal Full Edition (Air-Gapped SAT Escrow & EU 2023/1542 DPP)
+        For **Independent Engineers (IE / Owner's Engineers)**, **EPC contractors**, **project-finance technical advisors**, **BESS insurers**, and **second-life buyers** needing tamper-evident **IE + EPC bilateral Ed25519 co-signing + RFC 3161 TSA** escrow dossiers ahead of **2027-02-18**.
+  - type: dropdown
+    id: buyer_role
+    attributes:
+      label: Organization Type
+      options:
+        - Independent Engineer / Owner's Engineer (IE/OE)
+        - BESS EPC / System Integrator
+        - Project Finance Lender / Technical Advisor
+        - Insurance Underwriter / Warranty Broker
+        - C&I / Utility BESS Asset Owner or Second-Life Buyer
+    validations:
+      required: true
+  - type: input
+    id: fleet_volume
+    attributes:
+      label: 2027 SAT Sites / Total MWh Scope
+      placeholder: "e.g., 8 C&I BESS sites (24 MWh total) across DE/NL/UK commissioning Q1-Q2 2027"
+    validations:
+      required: true
+  - type: checkboxes
+    id: oem_mix
+    attributes:
+      label: OEM EMS/BMS Platforms in Scope
+      options:
+        - label: Sungrow PowerTitan / PowerStack
+        - label: CATL EnerOne / EnerC
+        - label: BYD Cube Pro / MC Cube
+        - label: SMA Sunny Central Storage
+        - label: Huawei LUNA2000
+        - label: Other / Custom Modbus or EMS CSV
+  - type: dropdown
+    id: engagement_tier
+    attributes:
+      label: Preferred Engagement Model
+      options:
+        - Per-Site Air-Gapped SAT Escrow Seal ($1,500-$4,500/site)
+        - White-Label Independent Engineer Annual Seat ($12k-$24k/yr unlimited racks)
+        - Pilot Evaluation on 1 Anonymized SAT Dataset
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Project Timeline, External Meter Model & Target DPP Registry
+      description: Share your target commissioning date (pre/post 2027-02-18), revenue meter model (e.g., Janitza / Siemens PAC / Fluke), and any lender/insurer requirements. Do NOT upload confidential customer data here.
+    validations:
+      required: true

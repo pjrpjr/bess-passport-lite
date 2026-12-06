@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live Interactive Browser Auditor (Zero-Upload Dark Mode)
+    url: https://pjrpjr.github.io/bess-passport-lite/
+    about: Test BMS vs External Meter GIGO detection & 70-field EU 2023/1542 DPP locally in your browser.

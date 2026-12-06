@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run standalone unit tests (fail on ResourceWarning)
+        run: python3 -W error::ResourceWarning -m unittest test_standalone.py -v
+
+      - name: Smoke test PASS Sungrow SAT + 70-field EU DPP (expect exit 0)
+        run: |
+          python3 bess_passport_lite.py \
+            --package examples/bess_sat_pass_sungrow.json \
+            --meter-csv examples/external_meter_pass.csv \
+            --bms-csv examples/bms_sungrow_pass.csv \
+            --export-jsonld /tmp/dpp_pass.jsonld \
+            --format json > /tmp/bess_pass.json
+          python3 -c 'import json; d=json.load(open("/tmp/bess_pass.json")); j=json.load(open("/tmp/dpp_pass.jsonld")); assert d["sat_pass_flag"] is True and d["escrow_verdict"]=="ESCROW_RELEASE_APPROVED" and j["fieldCount"]==70'
+
+      - name: Smoke test FAIL tampered BMS EEPROM GIGO (expect fail-closed exit 2)
+        run: |
+          set +e
+          python3 bess_passport_lite.py \
+            --package examples/bess_sat_pass_sungrow.json \
+            --meter-csv examples/external_meter_fraud.csv \
+            --bms-csv examples/bms_sungrow_fraud_eeprom.csv \
+            --format json > /tmp/bess_fail.json
+          rc=$?
+          set -e
+          test "$rc" -eq 2
+          python3 -c 'import json; d=json.load(open("/tmp/bess_fail.json")); assert d["sat_pass_flag"] is False and d["bms_tamper_suspected"] is True'
+
+      - name: Validate pyproject.toml metadata
+        run: python3 -c 'import sys; txt=open("pyproject.toml",encoding="utf-8").read(); assert "bess-passport-lite" in txt; (sys.version_info < (3,11) or __import__("tomllib").loads(txt)["project"]["name"]=="bess-passport-lite")'

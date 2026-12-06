@@ -1,0 +1,19 @@
+name: OEM EMS/BMS CSV Template Request
+description: Request a built-in column mapping template for an additional BESS OEM or revenue-grade meter CSV export
+title: "[OEM Template]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: oem_model
+    attributes:
+      label: BESS OEM & EMS/PCS Model
+      placeholder: "e.g., Fluence Gridstack / Tesla Megapack / Wartsila Quantum"
+    validations:
+      required: true
+  - type: textarea
+    id: header_sample
+    attributes:
+      label: Sanitized CSV Header Row & Sign Convention
+      description: Paste only the CSV header line and specify whether positive kW represents discharge or charge.
+    validations:
+      required: true

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bess-passport-lite"
+version = "0.1.0"
+description = "EU 2023/1542 Art. 77 Air-Gapped BESS SAT External-Meter Verifier & 70-Field JSON-LD Digital Battery Passport Gate (zero dependencies)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+authors = [
+  {name = "bess-passport-lite Contributors"}
+]
+keywords = [
+  "bess",
+  "eu-battery-regulation",
+  "eu-2023-1542",
+  "digital-battery-passport",
+  "dpp",
+  "energy-storage",
+  "sat-commissioning",
+  "bms",
+  "json-ld"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Homepage = "https://pjrpjr.github.io/bess-passport-lite/"
+Repository = "https://github.com/pjrpjr/bess-passport-lite"
+Issues = "https://github.com/pjrpjr/bess-passport-lite/issues"
+
+[project.scripts]
+bess-passport-lite = "bess_passport_lite:_cli"
+
+[tool.setuptools]
+py-modules = ["bess_passport_lite"]
